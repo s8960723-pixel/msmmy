@@ -533,9 +533,11 @@ border-radius:inherit;color:#fff;font-weight:800;font-size:15px;z-index:3;pointe
 .madd-scroll h4{margin:16px 0 9px;font-size:14px;font-weight:800}
 .madd-scroll .note{color:#a9a9b8;font-size:12.5px;line-height:1.7;margin:4px 0 10px}
 #madd-input{width:100%;border:1.5px solid #35353f;background:#17171e;color:#fff;border-radius:16px;padding:14px;font-size:20px;line-height:1.7;outline:none;resize:none;text-align:center}
-.madd-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:18px}
-.madd-actions .ed-btn{min-height:54px;font-size:15px}
-.madd-dl{background:linear-gradient(135deg,#f6c453,#d97706);color:#241a02;font-weight:900;border-radius:999px;padding:12px 18px;font-size:14px;min-height:46px;flex:none}
+.madd-actions{display:grid;grid-template-columns:1.35fr 1fr;gap:9px;margin-top:18px}
+.madd-actions .ed-btn{min-height:56px;font-size:15px}
+.madd-actions #madd-apply{font-size:17px;font-weight:900}
+.madd-done{background:linear-gradient(135deg,#f6c453,#d97706);color:#241a02;font-weight:900;border-radius:999px;padding:12px 26px;font-size:16px;min-height:48px;min-width:96px;flex:none;box-shadow:0 6px 18px rgba(217,119,6,.35)}
+.madd-done:active{transform:scale(.97)}
 /* ===== Madd-style text panel (the «نص» sheet, redesigned like Madd) =====
    Big live text in the chosen font, then font strip, kashida and effect
    chips right under it — no small grey box, no big pills. */
@@ -688,7 +690,7 @@ padding:11px 4px;font-weight:800;font-size:13px;min-height:48px;display:flex;ali
   </button>
   <button type="button" class="madd-banner" id="home-madd-btn">
     <span class="madd-mark">Mm</span>
-    <span><b>وضع Mm — اكتب نصك ومدّ حروفه</b><span>٦٢ خط عربي — رقعة وديواني ونسخ مع الحركات، مدّ الحروف، ذهبي وكروم وتوهّج، ونزّله PNG شفاف للستوري</span></span>
+    <span><b>وضع Mm — اكتب نصك ومدّ حروفه</b><span>٦٢ خط عربي — رقعة وديواني ونسخ مع الحركات، مدّ الحروف، ذهبي وكروم وتوهّج. اضغط «تم» ويرجع نصك لشاشة التعديل، ومن هناك تختار حفظ أو تنزيل</span></span>
   </button>
   <div class="chips chips-row"></div>
   <div id="trending-wrap">
@@ -1112,9 +1114,9 @@ padding:11px 4px;font-weight:800;font-size:13px;min-height:48px;display:flex;ali
 </nav>
 <section id="madd-mode" aria-label="وضع Mm لكتابة النص">
   <div class="madd-top">
-    <button class="ed-icon" id="madd-close" type="button" aria-label="إغلاق وضع Mm">✕</button>
+    <button class="ed-icon" id="madd-close" type="button" aria-label="إغلاق وضع Mm بدون تطبيق">✕</button>
     <h3>وضع Mm</h3>
-    <button class="madd-dl" id="madd-download" type="button">PNG شفاف</button>
+    <button class="madd-done" id="madd-done" type="button" aria-label="تم، طبّق النص وارجع لشاشة التعديل">تم ✓</button>
   </div>
   <div id="madd-preview-wrap" class="bg-checker"><div id="madd-preview">نصك هنا</div></div>
   <div class="madd-scroll">
@@ -1156,10 +1158,10 @@ padding:11px 4px;font-weight:800;font-size:13px;min-height:48px;display:flex;ali
     <div id="madd-font-groups"></div>
     <p class="font-empty" id="madd-font-empty" hidden>ما لقينا خط بهذا الاسم، جرّب كلمة ثانية</p>
     <div class="madd-actions">
-      <button class="ed-btn grad" id="madd-download2" type="button">تنزيل PNG شفاف</button>
-      <button class="ed-btn" id="madd-apply" type="button">إضافة للتصميم</button>
+      <button class="ed-btn grad" id="madd-apply" type="button" aria-label="تم، طبّق النص وارجع لشاشة التعديل">تم ✓</button>
+      <button class="ed-btn" id="madd-download2" type="button">تنزيل PNG شفاف</button>
     </div>
-    <p class="note">الصورة الشفافة تقدر تلصقها فوق ستوري سناب أو إنستقرام. الخطوط مجانية مفتوحة الترخيص، واللي عليه شارة «حركات» يضبط التشكيل بمكانه الصح.</p>
+    <p class="note">«تم» يطبّق نصك ويرجعك لشاشة التعديل، ومن هناك تختار «حفظ» أو «تنزيل». و«تنزيل PNG شفاف» ينزّل النص وحده بدون خلفية، تلصقه فوق ستوري سناب أو إنستقرام. الخطوط مجانية مفتوحة الترخيص، واللي عليه شارة «حركات» يضبط التشكيل بمكانه الصح.</p>
     <button type="button" class="merge-toggle" id="merge-toggle-madd" role="switch" aria-checked="false">
       <span><b>دمج خطوط التعديل وخطوط Mm</b><span class="merge-desc">إذا شغّلته تصير كل الخطوط (٦٢ خط) موجودة هنا وفي التعديل مع بعض. وإذا طفّيته كل واحد له خطوطه.</span></span>
       <span class="merge-switch" aria-hidden="true"></span>
@@ -2765,26 +2767,43 @@ function maddDownload(){
     effect:maddDraft.effect,color:maddDraft.color,strokeW:maddDraft.strokeW,
     strokeColor:maddDraft.strokeColor,shadow:maddDraft.shadow,align:maddDraft.align,lh:maddDraft.lh});
 }
-$("#madd-download").addEventListener("click",maddDownload);
 $("#madd-download2").addEventListener("click",maddDownload);
-$("#madd-apply").addEventListener("click",function(){
+/* «تم» is the finish action in وضع Mm: apply the text/font/kashida/effect
+   into the design and return to the editor screen, where حفظ/تنزيل live.
+   It never downloads by itself — the transparent PNG stays secondary. */
+function finishMaddMode(){
+  if(!String(maddDraft.text||"").trim()){
+    toast("اكتب نصك أول، وبعدها اضغط «تم»");
+    $("#madd-input").focus();
+    return;
+  }
+  var wasInEditor=document.body.classList.contains("editor-on");
   var l=selectedLayer();
   if(!maddDraft.fromEditor||!l||l.type!=="text"){
     if(!maddDraft.fromEditor){editor=blankEditor("نص Mm");editor.layers=[];}
-    l=newLayer("text",maddDraft.text||"نصك هنا",{y:50});
-    editor.layers.push(l);editor.selectedId=l.id;
+    l=newLayer("text",maddDraft.text,{y:50});
+    editor.layers.push(l);
   }
-  l.text=maddDraft.text||l.text;l.font=maddDraft.font;l.align=maddDraft.align;l.lh=maddDraft.lh;
+  l.text=maddDraft.text;l.font=maddDraft.font;l.align=maddDraft.align;l.lh=maddDraft.lh;
   l.kashida=maddDraft.kashida;l.kashidaAuto=maddDraft.kashidaAuto;l.effect=maddDraft.effect;
   l.color=maddDraft.color;l.strokeW=maddDraft.strokeW;l.strokeColor=maddDraft.strokeColor;
   l.shadow=maddDraft.shadow;l.bold=maddDraft.bold;
   l.size=Math.max(4,Math.min(20,maddDraft.size/7));
+  editor.selectedId=l.id;
   ensureFont(l.font);
   closeMaddMode();
-  if(document.body.classList.contains("editor-on")){renderStage();syncLayerControls();commit();}
-  else openEditor("fonts");
-  toast("صار نص Mm في تصميمك");
-});
+  if(wasInEditor){
+    renderStage();
+    openTool("text");
+    syncLayerControls();
+    commit();
+  }else{
+    openEditor("text");
+  }
+  toast("رجعنا لشاشة التعديل — اختر «حفظ» أو «تنزيل»");
+}
+$("#madd-done").addEventListener("click",finishMaddMode);
+$("#madd-apply").addEventListener("click",finishMaddMode);
 /* Color swatch rows */
 function buildSwatches(rowId,colors,customId,onPick){
   var row=$("#"+rowId);
