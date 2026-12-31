@@ -653,6 +653,55 @@ padding:11px 4px;font-weight:800;font-size:13px;min-height:48px;display:flex;ali
 #panel-erase .btn-row{margin-top:6px}
 .tool-btn{flex:0 0 auto;min-width:70px;padding-inline:8px}
 .goto-btn .gi svg{width:22px;height:22px;display:block}
+/* ===== تحسين الجودة (enhance) ===== */
+#panel-enhance .note:first-child{margin-top:2px}
+.enhance-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.enhance-actions .ed-btn{min-height:52px;padding:10px 8px}
+#enhance-status{min-height:20px;color:#e5e5e5;font-size:13.5px;margin:8px 0 2px}
+#enhance-progress[hidden]{display:none!important}
+#enhance-compare{position:fixed;inset:0;z-index:400;background:#0a0a0a;color:#fff;display:flex;flex-direction:column;
+padding:14px 14px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+#enhance-compare[hidden]{display:none!important}
+#enhance-compare h3{margin:2px 0 4px;font-size:20px;font-weight:900;text-align:center}
+#enhance-dims{margin:0 0 10px;text-align:center;color:#d4d4d8;font-size:13.5px;font-weight:700;line-height:1.7}
+.cmp-box{position:relative;flex:1;min-height:0;border-radius:18px;overflow:hidden;border:1.5px solid #333;touch-action:none;
+background-image:conic-gradient(#2e2e2e 25%,#1c1c1c 0 50%,#2e2e2e 0 75%,#1c1c1c 0);background-size:24px 24px;cursor:ew-resize}
+.cmp-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;-webkit-user-drag:none}
+.cmp-before{position:absolute;inset:0}
+.cmp-box.zoomed img{transform:scale(2.2)}
+.cmp-tag{position:absolute;top:10px;z-index:5;background:rgba(0,0,0,.72);color:#fff;font-weight:900;font-size:14px;
+padding:6px 14px;border-radius:999px;pointer-events:none}
+.cmp-tag.before{left:10px}
+.cmp-tag.after{right:10px;background:linear-gradient(135deg,#c026d3,#ec4899)}
+.cmp-line{position:absolute;top:0;bottom:0;width:3px;background:#fff;z-index:4;transform:translateX(-50%);
+box-shadow:0 0 0 1px rgba(0,0,0,.45),0 0 14px rgba(0,0,0,.5);pointer-events:none}
+.cmp-handle{position:absolute;top:50%;z-index:5;width:46px;height:46px;border-radius:50%;background:#fff;color:#111;
+display:grid;place-items:center;font-size:19px;font-weight:900;transform:translate(-50%,-50%);
+box-shadow:0 4px 16px rgba(0,0,0,.55);pointer-events:none}
+.cmp-range{width:100%;height:40px;accent-color:#e93fd8;direction:ltr}
+.cmp-tools{display:flex;align-items:center;gap:10px;margin-top:2px}
+.cmp-tools .note{flex:1;color:#a3a3a3;font-size:12.5px;margin:0}
+.cmp-choices{display:grid;grid-template-columns:1.25fr 1fr;gap:10px;margin-top:8px}
+.cmp-choices button{min-height:58px;border-radius:999px;font-size:16.5px;font-weight:900;padding:12px 8px}
+#enhance-choose-new{background:var(--grad);color:#fff}
+#enhance-choose-old{background:#2c2c2c;color:#fff;border:1.5px solid #444}
+/* Enhance studio: presets, lighting, size, quality */
+.enh-sec{margin-top:14px}
+.enh-sec>h4{margin:0 0 8px;font-size:14px;font-weight:900}
+.enh-chips{display:flex;gap:7px;flex-wrap:wrap}
+.enh-chip{flex:1 1 auto;background:#262626;border:1.5px solid #3a3a3a;color:#e5e5e5;border-radius:999px;padding:10px 12px;font-weight:800;font-size:13.5px;min-height:46px;white-space:nowrap}
+.enh-chip.on{background:#fff;color:#111;border-color:#fff}
+.enh-chip small{display:block;font-size:11px;font-weight:700;opacity:.75;margin-top:1px}
+#cmp-controls{flex:none;max-height:40dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 2px 2px;margin-top:6px}
+#cmp-controls .slider-row{margin:1px 0}
+#cmp-controls .slider-row label{width:104px;font-size:13px}
+#enhance-compare .cmp-box{min-height:170px}
+#cmp-meta{color:#d4d4d8;font-size:13px;font-weight:700;text-align:center;margin:8px 0 0;line-height:1.7}
+#cmp-busy{color:#f0abfc;font-size:13px;font-weight:800;text-align:center;min-height:18px;margin:2px 0 0}
+.dl-opt{width:100%;display:flex;align-items:center;gap:12px;text-align:start;background:#262626;border:1.5px solid #333;color:#fff;border-radius:18px;padding:14px 16px;margin-top:9px;min-height:64px}
+.dl-opt b{display:block;font-size:16px;font-weight:900}
+.dl-opt span{color:#a3a3a3;font-size:13px;line-height:1.6}
+.dl-opt .dl-badge{margin-inline-start:auto;flex:none;background:#333;color:#fff;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:800}
 </style>
 </head>
 <body>
@@ -876,6 +925,7 @@ padding:11px 4px;font-weight:800;font-size:13px;min-height:48px;display:flex;ali
             <button type="button" class="goto-btn" data-goto="frame"><span class="gi">▢</span>إطار</button>
             <button type="button" class="goto-btn" data-goto="bgremove"><span class="gi">✂</span>إزالة الخلفية</button>
             <button type="button" class="goto-btn" data-goto="erase"><span class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg></span>إزالة الأشياء</button>
+            <button type="button" class="goto-btn" data-goto="enhance"><span class="gi">✨</span>تحسين الجودة</button>
             <button type="button" class="goto-btn" data-goto="layers"><span class="gi">▤</span>طبقات</button>
           </div>
           <h4>العنصر المحدد</h4>
@@ -950,6 +1000,38 @@ padding:11px 4px;font-weight:800;font-size:13px;min-height:48px;display:flex;ali
           </div>
           <p class="note">بإصبعين كبّر وحرّك الصورة عشان تلوّن بدقة، وبإصبع واحد لوّن. إذا الشيء كبير أو الخلفية معقدة، امسحه على دفعات صغيرة. النصوص والملصقات اللي أضفتها تنحذف من طبقاتها، ذي الأداة للصورة نفسها.</p>
         </div>
+        <div class="panel" id="panel-enhance">
+          <p class="note">حط صورتك حتى لو مصوّرة بأخيس جوال: ينظّف الحبيبات، يرفع الظلال، يصلّح الألوان ويقوّي التفاصيل عشان تطلع كأنها مصوّرة بآيفون 18. وبعدها تقارن القديمة والجديدة، وتعدّل الإضاءة والحجم والجودة، وانت تختار. الصورة المهزوزة مرة تتحسّن واجد، بس ما نقدر نخترع تفاصيل ما كانت موجودة أصلًا.</p>
+          <div class="enh-sec"><h4>أسلوب التحسين</h4>
+            <div class="enh-chips" role="group" aria-label="أسلوب التحسين">
+              <button type="button" class="enh-chip" data-enh-preset="natural">طبيعي<small>هادي وواقعي</small></button>
+              <button type="button" class="enh-chip" data-enh-preset="iphone">آيفون 18 📱<small>ألوان حية وHDR</small></button>
+              <button type="button" class="enh-chip" data-enh-preset="strong">قوي 🔥<small>إنقاذ أخيس صورة</small></button>
+            </div></div>
+          <div class="enh-sec"><h4>حجم الصورة والتكبير</h4>
+            <div class="enh-chips" role="group" aria-label="حجم الصورة">
+              <button type="button" class="enh-chip" data-enh-scale="1">الأصلي ×1</button>
+              <button type="button" class="enh-chip" data-enh-scale="2">تكبير ×2</button>
+              <button type="button" class="enh-chip" data-enh-scale="4">تكبير ×4</button>
+            </div></div>
+          <div class="enh-sec"><h4>الجودة</h4>
+            <div class="enh-chips" role="group" aria-label="جودة الصورة">
+              <button type="button" class="enh-chip" data-enh-quality="high">عالية<small>PNG أوضح</small></button>
+              <button type="button" class="enh-chip" data-enh-quality="medium">متوسطة<small>JPG متوازنة</small></button>
+              <button type="button" class="enh-chip" data-enh-quality="light">خفيفة<small>JPG أخف للإرسال</small></button>
+            </div></div>
+          <label class="upload-btn" for="enhance-input" style="margin-top:14px"><span>حط صورة وحسّن جودتها ✨</span><input class="file-input" type="file" id="enhance-input" accept="image/*" aria-label="حط صورة وحسّن جودتها"></label>
+          <div class="enhance-actions">
+            <button class="ed-btn" id="enhance-bg-btn" type="button">حسّن صورة التصميم</button>
+            <button class="ed-btn" id="enhance-layer-btn" type="button">حسّن الصورة المحددة</button>
+          </div>
+          <p class="note" id="enhance-status"></p>
+          <div class="cutout-progress" id="enhance-progress" hidden>
+            <span class="cutout-spinner" aria-hidden="true"></span>
+            <span id="enhance-progress-status">جاري تحسين الجودة...</span>
+            <span class="cutout-bar"><i id="enhance-bar-fill"></i></span>
+          </div>
+        </div>
         <div class="panel" id="panel-frame">
           <h4>اختر إطار</h4>
           <div class="frame-grid" id="frame-grid-2"></div>
@@ -975,6 +1057,69 @@ padding:11px 4px;font-weight:800;font-size:13px;min-height:48px;display:flex;ali
     <div id="tool-strip"></div>
   </div>
 </section>
+
+<div id="enhance-compare" hidden role="dialog" aria-modal="true" aria-label="مقارنة الصورة القديمة والجديدة">
+  <h3>قارن واختر الأفضل</h3>
+  <p id="enhance-dims"></p>
+  <div class="cmp-box" id="cmp-box">
+    <img id="cmp-after-img" alt="الصورة الجديدة بعد تحسين الجودة">
+    <div class="cmp-before" id="cmp-before"><img id="cmp-before-img" alt="الصورة القديمة قبل تحسين الجودة"></div>
+    <span class="cmp-tag before">القديمة «قبل»</span>
+    <span class="cmp-tag after">الجديدة «بعد» ✨</span>
+    <div class="cmp-line" id="cmp-line"></div>
+    <div class="cmp-handle" id="cmp-handle" aria-hidden="true">⇆</div>
+  </div>
+  <input class="cmp-range" id="cmp-range" type="range" min="0" max="100" value="50" aria-label="حرّك الخط للمقارنة بين القديمة والجديدة">
+  <div class="cmp-tools">
+    <p class="note">اسحب الخط يمين ويسار عشان تشوف الفرق، وكبّر عشان تشوف التفاصيل.</p>
+    <button class="ed-btn" id="cmp-zoom-btn" type="button">تكبير 🔍</button>
+  </div>
+  <div id="cmp-controls">
+    <div class="enh-sec"><h4>أسلوب التحسين</h4>
+      <div class="enh-chips" role="group" aria-label="أسلوب التحسين">
+        <button type="button" class="enh-chip" data-enh-preset="natural">طبيعي</button>
+        <button type="button" class="enh-chip" data-enh-preset="iphone">آيفون 18 📱</button>
+        <button type="button" class="enh-chip" data-enh-preset="strong">قوي 🔥</button>
+      </div></div>
+    <div class="enh-sec"><h4>الإضاءة — عدّلها وشوف النتيجة على طول</h4>
+      <div class="slider-row"><label for="lt-bright">السطوع</label><input type="range" id="lt-bright" data-light="bright" min="-50" max="50" step="1" value="0"><span class="val" id="lt-bright-val">0</span></div>
+      <div class="slider-row"><label for="lt-shadows">الظلال</label><input type="range" id="lt-shadows" data-light="shadows" min="-50" max="50" step="1" value="0"><span class="val" id="lt-shadows-val">0</span></div>
+      <div class="slider-row"><label for="lt-high">إضاءات عالية</label><input type="range" id="lt-high" data-light="high" min="-50" max="50" step="1" value="0"><span class="val" id="lt-high-val">0</span></div>
+      <div class="slider-row"><label for="lt-contrast">التباين</label><input type="range" id="lt-contrast" data-light="contrast" min="-50" max="50" step="1" value="0"><span class="val" id="lt-contrast-val">0</span></div>
+      <div class="slider-row"><label for="lt-temp">حرارة اللون</label><input type="range" id="lt-temp" data-light="temp" min="-50" max="50" step="1" value="0"><span class="val" id="lt-temp-val">0</span></div>
+      <div class="slider-row"><label for="lt-sat">تشبع الألوان</label><input type="range" id="lt-sat" data-light="sat" min="-50" max="80" step="1" value="0"><span class="val" id="lt-sat-val">0</span></div>
+      <div class="btn-row"><button class="ed-btn" id="lt-reset" type="button">إرجاع الإضاءة</button></div>
+    </div>
+    <div class="enh-sec"><h4>حجم الصورة والتكبير</h4>
+      <div class="enh-chips" role="group" aria-label="حجم الصورة">
+        <button type="button" class="enh-chip" data-enh-scale="1">الأصلي ×1</button>
+        <button type="button" class="enh-chip" data-enh-scale="2">تكبير ×2</button>
+        <button type="button" class="enh-chip" data-enh-scale="4">تكبير ×4</button>
+      </div></div>
+    <div class="enh-sec"><h4>الجودة عند الحفظ والتنزيل</h4>
+      <div class="enh-chips" role="group" aria-label="جودة الصورة">
+        <button type="button" class="enh-chip" data-enh-quality="high">عالية</button>
+        <button type="button" class="enh-chip" data-enh-quality="medium">متوسطة</button>
+        <button type="button" class="enh-chip" data-enh-quality="light">خفيفة</button>
+      </div></div>
+    <p id="cmp-meta"></p>
+    <p id="cmp-busy"></p>
+  </div>
+  <div class="cmp-choices">
+    <button id="enhance-choose-new" type="button">اختر الجديدة ✨</button>
+    <button id="enhance-choose-old" type="button">خلّ القديمة</button>
+  </div>
+</div>
+
+<div class="sheet-overlay" id="download-sheet" role="dialog" aria-modal="true" aria-label="اختر جودة التنزيل">
+  <div class="sheet">
+    <div class="sheet-head"><div><h3>الجودة عند التنزيل</h3><p class="sheet-sub" id="dl-sheet-sub">اختر الجودة اللي تبيها وينزّل على طول.</p></div>
+    <button class="sheet-close" id="dl-sheet-close" type="button" aria-label="إغلاق">✕</button></div>
+    <button type="button" class="dl-opt" data-dl-quality="high"><span><b>عالية ✨</b><span>PNG بأوضح تفاصيل، حجم أكبر</span></span><span class="dl-badge" data-dl-est="high"></span></button>
+    <button type="button" class="dl-opt" data-dl-quality="medium"><span><b>متوسطة</b><span>JPG جودة حلوة وحجم متوازن</span></span><span class="dl-badge" data-dl-est="medium"></span></button>
+    <button type="button" class="dl-opt" data-dl-quality="light"><span><b>خفيفة</b><span>JPG أخف، زينة للإرسال بالواتساب</span></span><span class="dl-badge" data-dl-est="light"></span></button>
+  </div>
+</div>
 
 <section class="view" id="view-mine">
   <h2 class="page-title">تصاميمي </h2>
@@ -1891,6 +2036,7 @@ var TOOLS=[
 ["filters","فلاتر",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" stroke="none"/></svg>'],
 ["bgremove","إزالة الخلفية",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3" stroke-dasharray="4 3"/><circle cx="12" cy="10" r="2.6"/><path d="M6.5 19c1.2-2.4 3.1-3.6 5.5-3.6s4.3 1.2 5.5 3.6"/></svg>'],
 ["erase","إزالة الأشياء",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg>'],
+["enhance","تحسين الجودة",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3l1.6 4.4L17 9l-4.4 1.6L11 15l-1.6-4.4L5 9l4.4-1.6z"/><path d="M18.5 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/><path d="M5 16.5l.6 1.7 1.7.6-1.7.6L5 21.1l-.6-1.7-1.7-.6 1.7-.6z"/></svg>'],
 ["text","نص",'<span class="tt">T</span>'],
 ["fonts","الخطوط",'<span class="tt">Aa</span>'],
 ["madd","وضع Mm",'<span class="tt">Mm</span>'],
@@ -1921,6 +2067,7 @@ function openTool(name){
   if(name==="erase"){if(typeof prepareEraseTool==="function")prepareEraseTool();}
   else if(typeof eraseCancelGesture==="function"){eraseCancelGesture();resetEraseView();}
   if(typeof syncErasePanel==="function")syncErasePanel();
+  if(typeof syncEnhancePanel==="function")syncEnhancePanel();
   var t=TOOLS.filter(function(x){return x[0]===name;})[0];
   if(t)$("#panel-title").textContent=t[1];
   var tb=$('.tool-btn[data-tool="'+name+'"]');
@@ -2255,6 +2402,7 @@ function syncLayerControls(){
   $all("#frame-colors .swatch").forEach(function(b){b.classList.toggle("on",!!(sl&&sl.color===b.dataset.color));});
   if(typeof syncCutoutPanel==="function")syncCutoutPanel();
   if(typeof syncErasePanel==="function")syncErasePanel();
+  if(typeof syncEnhancePanel==="function")syncEnhancePanel();
   renderLayerList();
 }
 function needText(){
@@ -3088,7 +3236,7 @@ $("#photo-input").addEventListener("change",function(e){
   readPhotoAsDataUrl(file,1400,.88,false).then(function(res){
     editor.bg.type="photo";editor.bg.photo=res.dataUrl;
     editor.bg.photoW=res.width;editor.bg.photoH=res.height;
-    editor.bg.seed="";editor.bg.fallback="";
+    editor.bg.seed="";editor.bg.fallback="";editor.bg.enhancedW=0;
     markBg();renderStage();commit();toast("انضافت صورتك، حرّك النص فوقها");
   }).catch(photoErrorToast).then(function(){setUploadBusy(input,false);});
 });
@@ -3358,30 +3506,76 @@ function safeCover(state){
     catch(e){return (state.bg&&state.bg.photo)||"";}
   }).catch(function(){return (state.bg&&state.bg.photo)||"";});
 }
-function downloadState(state,title){
-  toast("جاري تجهيز الصورة…");
-  renderToCanvas(state,1080).then(function(c){
-    var name=(String(title||"مصممي").replace(/[\\/:*?"<>|]/g,"").trim()||"مصممي")+".png";
+function fmtBytes(n){
+  if(!isFinite(n)||n<=0)return "";
+  if(n<1024)return Math.round(n)+" بايت";
+  if(n<900*1024)return Math.round(n/1024)+" كيلوبايت";
+  return (n/(1024*1024)).toFixed(1).replace(/\.0$/,"")+" ميجا";
+}
+var DL_QUALITY={high:{type:"image/png",q:undefined,ext:"png",bpp:1.6,label:"عالية"},
+  medium:{type:"image/jpeg",q:0.85,ext:"jpg",bpp:0.32,label:"متوسطة"},
+  light:{type:"image/jpeg",q:0.6,ext:"jpg",bpp:0.16,label:"خفيفة"}};
+function exportWidthFor(state){
+  var exportW=1080;
+  if(state.bg&&state.bg.enhancedW)exportW=Math.max(exportW,state.bg.enhancedW);
+  (state.layers||[]).forEach(function(l){if(l.enhancedW)exportW=Math.max(exportW,Math.round(l.enhancedW*100/Math.max(10,l.size||100)));});
+  return Math.min(3200,exportW);
+}
+function downloadState(state,title,qualityKey){
+  var qual=DL_QUALITY[qualityKey]||DL_QUALITY.high;
+  toast("جاري تجهيز الصورة بجودة "+qual.label+"…");
+  var exportW=exportWidthFor(state);
+  renderToCanvas(state,exportW).then(function(c){
+    var out=c;
+    if(qual.type==="image/jpeg"){
+      /* JPG has no transparency: flatten on white instead of black. */
+      out=document.createElement("canvas");out.width=c.width;out.height=c.height;
+      var octx=out.getContext("2d");octx.fillStyle="#ffffff";octx.fillRect(0,0,out.width,out.height);
+      octx.drawImage(c,0,0);
+    }
+    var name=(String(title||"مصممي").replace(/[\\/:*?"<>|]/g,"").trim()||"مصممي")+"."+qual.ext;
     function trigger(href){
       var a=document.createElement("a");
       a.download=name;a.href=href;
       document.body.appendChild(a);a.click();a.remove();
-      toast("نزل تصميمك على جوالك ");
+      toast("نزل تصميمك بجودة "+qual.label+" على جوالك ");
     }
     try{
-      if(c.toBlob){
-        c.toBlob(function(blob){
+      if(out.toBlob){
+        out.toBlob(function(blob){
           if(blob){var url=URL.createObjectURL(blob);trigger(url);setTimeout(function(){URL.revokeObjectURL(url);},4000);}
-          else{try{trigger(c.toDataURL("image/png"));}catch(e){taintMsg();}}
-        },"image/png");
-      }else trigger(c.toDataURL("image/png"));
+          else{try{trigger(out.toDataURL(qual.type,qual.q));}catch(e){taintMsg();}}
+        },qual.type,qual.q);
+      }else trigger(out.toDataURL(qual.type,qual.q));
     }catch(e){taintMsg();}
     function taintMsg(){
       toast("المتصفح منع تنزيل ذي الصورة لحقوقها، جرّب قالب ثاني أو ارفع صورتك من الخلفية");
     }
   }).catch(function(){toast("صارت مشكلة في التنزيل، جرّب مرة ثانية");});
 }
-$("#download-btn").addEventListener("click",function(){downloadState(snapshotState(),editor.title);});
+var pendingDownload=null;
+function openDownloadSheet(state,title){
+  pendingDownload={state:state,title:title};
+  var w=exportWidthFor(state);
+  var ratio=(state.ratio&&state.ratio.w&&state.ratio.h)?state.ratio.h/state.ratio.w:1.25;
+  var h=Math.round(w*ratio);
+  $("#dl-sheet-sub").textContent="مقاس الصورة "+w+"×"+h+" بكسل. اختر الجودة اللي تبيها وينزّل على طول.";
+  $all("[data-dl-est]").forEach(function(el){
+    var q=DL_QUALITY[el.dataset.dlEst];
+    el.textContent="≈ "+fmtBytes(w*h*q.bpp);
+  });
+  $("#download-sheet").classList.add("open");
+}
+function closeDownloadSheet(){$("#download-sheet").classList.remove("open");pendingDownload=null;}
+$("#dl-sheet-close").addEventListener("click",closeDownloadSheet);
+$("#download-sheet").addEventListener("click",function(e){if(e.target===this)closeDownloadSheet();});
+$all("[data-dl-quality]").forEach(function(b){
+  b.addEventListener("click",function(){
+    var pd=pendingDownload;closeDownloadSheet();
+    if(pd)downloadState(pd.state,pd.title,b.dataset.dlQuality);
+  });
+});
+$("#download-btn").addEventListener("click",function(){openDownloadSheet(snapshotState(),editor.title);});
 $("#save-btn").addEventListener("click",function(){
   var state=snapshotState();
   safeCover(state).then(function(cover){
@@ -3430,7 +3624,7 @@ function renderMine(){
       if(!d)return;
       if(b.dataset.act==="open"){
         editor=normalizeState(d.state);openEditor("text");
-      }else if(b.dataset.act==="dl"){downloadState(d.state,d.title);}
+      }else if(b.dataset.act==="dl"){openDownloadSheet(normalizeState(d.state),d.title);}
       else if(b.dataset.act==="publish"){
         var st=normalizeState(d.state);
         published.unshift({id:"p"+Date.now(),title:d.title,cat:"منشوراتي",creator:userName||"أنا",
@@ -4472,7 +4666,7 @@ async function applyErase(){
     if(target==="bg"){
       editor.bg.photo=out.toDataURL("image/jpeg",0.92);
       editor.bg.photoW=out.width;editor.bg.photoH=out.height;
-      editor.bg.seed="";editor.bg.fallback="";
+      editor.bg.seed="";editor.bg.fallback="";editor.bg.enhancedW=0;
       markBg();
     }else{
       layer.src=out.toDataURL("image/png");
@@ -4495,6 +4689,512 @@ async function applyErase(){
 $("#erase-apply-btn").addEventListener("click",applyErase);
 /* Exposed for automated checks of the fill quality */
 window.__msmmyErase={inpaint:eraseInpaintCanvas,version:1};
+
+
+/* ===== تحسين الجودة (photo enhance) =====
+   Put a photo in (upload, design photo, or selected photo layer) and it
+   is enhanced on the phone right away: mild denoise, up to 2x upscale
+   with high-quality smoothing (capped for low-end phones), unsharp
+   sharpening + local-contrast clarity, and a touch of vibrance. Then a
+   قبل / بعد comparison with a draggable divider lets the user pick
+   «اختر الجديدة ✨» or «خلّ القديمة»; undo restores the original. */
+var enhanceState={busy:false,pending:null};
+function enhanceTick(){return new Promise(function(r){setTimeout(r,10);});}
+function setEnhanceProgress(pct,msg){
+  var box=$("#enhance-progress");if(!box)return;
+  box.hidden=false;
+  $("#enhance-progress-status").textContent=msg||"جاري تحسين الجودة...";
+  $("#enhance-bar-fill").style.width=Math.max(0,Math.min(100,pct))+"%";
+}
+function hideEnhanceProgress(){var box=$("#enhance-progress");if(box)box.hidden=true;}
+function enhanceLayer(){var l=selectedLayer();return (l&&l.type==="image"&&l.src)?l:null;}
+function enhanceTopLayer(){
+  for(var i=editor.layers.length-1;i>=0;i--)if(editor.layers[i].type==="image"&&editor.layers[i].src)return editor.layers[i];
+  return null;
+}
+function syncEnhancePanel(){
+  if(typeof enhanceState==="undefined")return;
+  if(typeof syncEnhanceChips==="function")syncEnhanceChips();
+  var bgBtn=$("#enhance-bg-btn"),layerBtn=$("#enhance-layer-btn"),st=$("#enhance-status");
+  if(!bgBtn||!layerBtn)return;
+  var hasBg=editor.bg.type==="photo"&&!!editor.bg.photo;
+  var layer=enhanceLayer()||enhanceTopLayer();
+  bgBtn.disabled=!hasBg||enhanceState.busy;
+  layerBtn.disabled=!layer||enhanceState.busy;
+  layerBtn.textContent=enhanceLayer()?"حسّن الصورة المحددة":"حسّن صورة في التصميم";
+  var input=$("#enhance-input");if(input)input.disabled=enhanceState.busy;
+  if(st&&!enhanceState.busy){
+    st.textContent=hasBg
+      ?"صورة التصميم الحالية"+(editor.bg.photoW?(" مقاسها "+editor.bg.photoW+"×"+editor.bg.photoH):"")+"، اضغط «حسّن صورة التصميم» أو حط صورة جديدة من فوق."
+      :(layer?"فيه صورة في تصميمك تقدر تحسّنها، أو حط صورة جديدة من فوق."
+             :"حط صورة من الزر اللي فوق وبيبدأ التحسين على طول.");
+  }
+}
+function enhanceScaledCopy(src,w,h){
+  var c=document.createElement("canvas");c.width=Math.max(1,w);c.height=Math.max(1,h);
+  var ctx=c.getContext("2d",{willReadFrequently:true});
+  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
+  ctx.drawImage(src,0,0,c.width,c.height);
+  return c;
+}
+/* Gaussian-ish blur by shrinking then growing back with smoothing. */
+function enhanceBlurCopy(src,factor){
+  var w=src.width,h=src.height;
+  var small=enhanceScaledCopy(src,Math.max(1,Math.round(w/factor)),Math.max(1,Math.round(h/factor)));
+  return enhanceScaledCopy(small,w,h);
+}
+var ENH_PRESETS={
+  natural:{label:"طبيعي",denoise:0.38,sharpen:0.55,clarity:0.18,shadow:0.20,highlight:0.16,vibrance:0.16,contrast:1.03,awb:0.55},
+  iphone:{label:"آيفون 18",denoise:0.52,sharpen:0.88,clarity:0.34,shadow:0.34,highlight:0.30,vibrance:0.34,contrast:1.07,awb:0.85},
+  strong:{label:"قوي",denoise:0.70,sharpen:1.18,clarity:0.48,shadow:0.50,highlight:0.42,vibrance:0.46,contrast:1.10,awb:1}
+};
+var enhanceSettings={preset:"iphone",scale:2,quality:"high"};
+function defaultLight(){return{bright:0,shadows:0,high:0,contrast:0,temp:0,sat:0};}
+function syncEnhanceChips(){
+  $all("[data-enh-preset]").forEach(function(b){b.classList.toggle("on",b.dataset.enhPreset===enhanceSettings.preset);});
+  $all("[data-enh-scale]").forEach(function(b){b.classList.toggle("on",+b.dataset.enhScale===enhanceSettings.scale);});
+  $all("[data-enh-quality]").forEach(function(b){b.classList.toggle("on",b.dataset.enhQuality===enhanceSettings.quality);});
+}
+function enhanceAnalyze(canvas){
+  var sw=Math.min(160,canvas.width),sh=Math.max(1,Math.round(canvas.height*sw/canvas.width));
+  var small=enhanceScaledCopy(canvas,sw,sh);
+  var d=small.getContext("2d",{willReadFrequently:true}).getImageData(0,0,sw,sh).data;
+  var n=0,sr=0,sg=0,sb=0,sy=0,hist=new Array(32).fill(0);
+  for(var i=0;i<d.length;i+=4){
+    if(d[i+3]===0)continue;
+    var y=0.2126*d[i]+0.7152*d[i+1]+0.0722*d[i+2];
+    sr+=d[i];sg+=d[i+1];sb+=d[i+2];sy+=y;hist[Math.min(31,(y/8)|0)]++;n++;
+  }
+  if(!n)return{mean:128,gainR:1,gainG:1,gainB:1,p5:20,p95:235};
+  var gray=(sr+sg+sb)/(3*n);
+  function pct(p){var target=n*p,acc=0;for(var k=0;k<32;k++){acc+=hist[k];if(acc>=target)return k*8+4;}return 255;}
+  return{mean:sy/n,
+    gainR:Math.max(0.72,Math.min(1.38,gray/Math.max(1,sr/n))),
+    gainG:Math.max(0.72,Math.min(1.38,gray/Math.max(1,sg/n))),
+    gainB:Math.max(0.72,Math.min(1.38,gray/Math.max(1,sb/n))),
+    p5:pct(0.05),p95:pct(0.95)};
+}
+async function enhanceDenoise(work,preset,prog){
+  var w=work.width,h=work.height;
+  var blurA=enhanceBlurCopy(work,2.4),blurB=enhanceBlurCopy(work,5);
+  var ctx=work.getContext("2d",{willReadFrequently:true});
+  var img=ctx.getImageData(0,0,w,h),data=img.data;
+  var aD=blurA.getContext("2d",{willReadFrequently:true}).getImageData(0,0,w,h).data;
+  var bD=blurB.getContext("2d",{willReadFrequently:true}).getImageData(0,0,w,h).data;
+  var rows=Math.max(24,Math.round(900000/w));
+  for(var y=0;y<h;y+=rows){
+    var yEnd=Math.min(h,y+rows);
+    for(var yy=y;yy<yEnd;yy++){var row=yy*w*4;
+      for(var x=0;x<w;x++){var i=row+x*4;if(data[i+3]===0)continue;
+        /* Edge-aware: flat grainy areas get smoothed hard, real edges stay. */
+        var diff=(Math.abs(data[i]-aD[i])+Math.abs(data[i+1]-aD[i+1])+Math.abs(data[i+2]-aD[i+2]))/3;
+        var k=preset.denoise/(1+diff/14);
+        var k2=k*0.45;
+        for(var c=0;c<3;c++){
+          var v=data[i+c]+(aD[i+c]-data[i+c])*k;
+          data[i+c]=v+(bD[i+c]-v)*k2;
+        }
+      }
+    }
+    if(prog)prog(10+12*(yEnd/h));
+    await enhanceTick();
+  }
+  ctx.putImageData(img,0,0);
+  return work;
+}
+async function enhanceCanvas(srcCanvas,onProgress,opts){
+  opts=opts||{};
+  var preset=ENH_PRESETS[opts.preset]||ENH_PRESETS[enhanceSettings.preset]||ENH_PRESETS.iphone;
+  var targetScale=opts.scale||enhanceSettings.scale||2;
+  function prog(p){if(onProgress)onProgress(p);}
+  /* Caps so a realme-class phone stays responsive. */
+  var w=srcCanvas.width,h=srcCanvas.height;
+  var inScale=Math.min(1,1600/Math.max(w,h),Math.sqrt(2600000/(w*h)));
+  var work=inScale<1?enhanceScaledCopy(srcCanvas,Math.round(w*inScale),Math.round(h*inScale))
+                    :enhanceScaledCopy(srcCanvas,w,h);
+  w=work.width;h=work.height;
+  prog(6);await enhanceTick();
+  var stats;
+  try{stats=enhanceAnalyze(work);}catch(e){
+    throw new Error("المتصفح منع معالجة ذي الصورة لحقوقها، ارفع صورتك من جوالك وجرّب");
+  }
+  /* 1) Strong edge-aware denoise for grainy low-light phone photos. */
+  try{work=await enhanceDenoise(work,preset,prog);}catch(e){
+    throw new Error("المتصفح منع معالجة ذي الصورة لحقوقها، ارفع صورتك من جوالك وجرّب");
+  }
+  /* 2) Enlarge in steps to the chosen size (×1 / ×2 / ×4, capped). */
+  var scale=Math.min(targetScale,3200/Math.max(w,h),Math.sqrt(6500000/(w*h)));
+  if(scale<1)scale=1;
+  var capped=scale<targetScale-0.02;
+  var outW=Math.max(1,Math.round(w*scale)),outH=Math.max(1,Math.round(h*scale));
+  var cur=work;
+  while(cur.width<outW||cur.height<outH){
+    var step=Math.min(1.5,outW/cur.width,outH/cur.height);
+    if(step<=1.01){cur=enhanceScaledCopy(cur,outW,outH);break;}
+    cur=enhanceScaledCopy(cur,Math.round(cur.width*step),Math.round(cur.height*step));
+    prog(30);await enhanceTick();
+  }
+  if(cur.width!==outW||cur.height!==outH)cur=enhanceScaledCopy(cur,outW,outH);
+  prog(38);await enhanceTick();
+  /* 3) HDR tone + auto white balance + deblur/sharpen + clarity + vibrance. */
+  var blurFine=enhanceBlurCopy(cur,4),blurWide=enhanceBlurCopy(cur,12);
+  var ctx=cur.getContext("2d",{willReadFrequently:true});
+  var imgData,fineData,wideData;
+  try{
+    imgData=ctx.getImageData(0,0,outW,outH);
+    fineData=blurFine.getContext("2d",{willReadFrequently:true}).getImageData(0,0,outW,outH).data;
+    wideData=blurWide.getContext("2d",{willReadFrequently:true}).getImageData(0,0,outW,outH).data;
+  }catch(e){
+    throw new Error("المتصفح منع معالجة ذي الصورة لحقوقها، ارفع صورتك من جوالك وجرّب");
+  }
+  var data=imgData.data;
+  /* Dark photo -> stronger lift; bright photo -> gentler. */
+  var darkBoost=Math.max(0,Math.min(1,(150-stats.mean)/110));
+  var gamma=1-(0.10+0.22*darkBoost)*(preset.shadow/0.34);
+  gamma=Math.max(0.62,Math.min(1,gamma));
+  var gainR=1+(stats.gainR-1)*preset.awb,gainG=1+(stats.gainG-1)*preset.awb,gainB=1+(stats.gainB-1)*preset.awb;
+  var rowsPerChunk=Math.max(24,Math.round(900000/outW));
+  for(var y2=0;y2<outH;y2+=rowsPerChunk){
+    var yEnd2=Math.min(outH,y2+rowsPerChunk);
+    for(var yy2=y2;yy2<yEnd2;yy2++){
+      var row2=yy2*outW*4;
+      for(var x2=0;x2<outW;x2++){
+        var i=row2+x2*4,a=data[i+3];
+        if(a===0)continue;
+        var r=data[i]+(data[i]-fineData[i])*preset.sharpen+(data[i]-wideData[i])*preset.clarity;
+        var g=data[i+1]+(data[i+1]-fineData[i+1])*preset.sharpen+(data[i+1]-wideData[i+1])*preset.clarity;
+        var b=data[i+2]+(data[i+2]-fineData[i+2])*preset.sharpen+(data[i+2]-wideData[i+2])*preset.clarity;
+        r*=gainR;g*=gainG;b*=gainB;
+        /* HDR-style tone curve on luminance, hue preserved. */
+        var lum=Math.max(1,0.2126*r+0.7152*g+0.0722*b);
+        var yn=Math.max(0,Math.min(1.15,lum/255));
+        var yt=Math.pow(Math.min(1,yn),gamma);
+        yt+=preset.shadow*0.34*(1-yt)*(1-yt)*yt*2.2;           /* lift shadows */
+        yt-=preset.highlight*0.20*Math.pow(yt,3)*(1-yt)*2.0;   /* recover highlights */
+        if(yn>1)yt=yt+(yn-1)*0.35;                              /* soft shoulder */
+        var ratio=(yt*255)/lum;
+        r*=ratio;g*=ratio;b*=ratio;
+        r=128+(r-128)*preset.contrast;g=128+(g-128)*preset.contrast;b=128+(b-128)*preset.contrast;
+        /* Vibrance, gentler on skin tones so faces don't go orange. */
+        var avg=(r+g+b)/3,mx=Math.max(r,g,b),mn=Math.min(r,g,b);
+        var sat=(mx-mn)/255;
+        var skin=(r>g&&g>b&&(r-b)>18&&(r-b)<110)?0.45:1;
+        var boost=1+preset.vibrance*(1-sat)*skin;
+        r=avg+(r-avg)*boost;g=avg+(g-avg)*boost;b=avg+(b-avg)*boost;
+        var wgt=a/255;
+        data[i]=data[i]+(r-data[i])*wgt;
+        data[i+1]=data[i+1]+(g-data[i+1])*wgt;
+        data[i+2]=data[i+2]+(b-data[i+2])*wgt;
+      }
+    }
+    prog(38+57*(yEnd2/outH));
+    await enhanceTick();
+  }
+  ctx.putImageData(imgData,0,0);
+  prog(100);
+  return{canvas:cur,scale:outW/w,outW:outW,outH:outH,capped:capped,preset:opts.preset||enhanceSettings.preset};
+}
+/* Lighting adjustment (الإضاءة) applied to a copy of the enhanced canvas. */
+function applyLightingToData(data,light){
+  var bright=1+(light.bright||0)/100,contrast=1+(light.contrast||0)/100;
+  var sh=(light.shadows||0)/50,hi=(light.high||0)/50,temp=(light.temp||0),satF=1+(light.sat||0)/100;
+  for(var i=0;i<data.length;i+=4){
+    if(data[i+3]===0)continue;
+    var r=data[i]*bright,g=data[i+1]*bright,b=data[i+2]*bright;
+    var y=(0.2126*r+0.7152*g+0.0722*b)/255;
+    var lift=sh*46*(1-y)*(1-y)+hi*46*y*y;
+    r+=lift;g+=lift;b+=lift;
+    r=128+(r-128)*contrast;g=128+(g-128)*contrast;b=128+(b-128)*contrast;
+    r+=temp*0.55;b-=temp*0.55;g+=temp*0.08;
+    var avg=(r+g+b)/3;
+    data[i]=avg+(r-avg)*satF;data[i+1]=avg+(g-avg)*satF;data[i+2]=avg+(b-avg)*satF;
+  }
+}
+function lightIsNeutral(l){return !l||(!l.bright&&!l.shadows&&!l.high&&!l.contrast&&!l.temp&&!l.sat);}
+async function applyLightingCanvas(srcCanvas,light,onProgress){
+  var out=enhanceScaledCopy(srcCanvas,srcCanvas.width,srcCanvas.height);
+  if(lightIsNeutral(light))return out;
+  var ctx=out.getContext("2d",{willReadFrequently:true});
+  var img=ctx.getImageData(0,0,out.width,out.height);
+  /* Chunk by rows so big ×4 photos don't freeze the phone. */
+  var rowBytes=out.width*4,rows=Math.max(16,Math.round(700000/out.width));
+  for(var y=0;y<out.height;y+=rows){
+    var slice=img.data.subarray(y*rowBytes,Math.min(out.height,y+rows)*rowBytes);
+    applyLightingToData(slice,light);
+    if(onProgress)onProgress(Math.min(100,(y+rows)/out.height*100));
+    await enhanceTick();
+  }
+  ctx.putImageData(img,0,0);
+  return out;
+}
+function encodeEnhanceCanvas(canvas,qualityKey,keepPng){
+  var q=DL_QUALITY[qualityKey]||DL_QUALITY.high;
+  if(keepPng||q.type==="image/png")return canvas.toDataURL("image/png");
+  var flat=document.createElement("canvas");flat.width=canvas.width;flat.height=canvas.height;
+  var fx=flat.getContext("2d");fx.fillStyle="#ffffff";fx.fillRect(0,0,flat.width,flat.height);
+  fx.drawImage(canvas,0,0);
+  return flat.toDataURL("image/jpeg",q.q);
+}
+function dataUrlBytes(u){var i=u.indexOf(",");return Math.round((u.length-i-1)*0.75);}
+function enhanceSig(kind,layerId){
+  if(kind==="bg"){var p=editor.bg.photo||"";return "bg|"+p.length+"|"+p.slice(0,80)+"|"+p.slice(-80);}
+  if(kind==="layer"){
+    var l=editor.layers.filter(function(x){return x.id===layerId;})[0];
+    return l?"layer|"+l.id+"|"+l.src.length+"|"+l.src.slice(0,80)+"|"+l.src.slice(-80):"none";
+  }
+  return "upload";
+}
+async function startEnhance(kind,src,fallback,layerId,keepPng){
+  if(enhanceState.busy){toast("اصبر شوي، تحسين الجودة شغال الحين");return;}
+  enhanceState.busy=true;syncEnhancePanel();
+  setEnhanceProgress(6,"جاري تحسين الجودة...");
+  var editorRef=editor,sig=enhanceSig(kind,layerId);
+  try{
+    var img=await loadCutoutImage(src,fallback||"");
+    var oldW=img.naturalWidth||img.width,oldH=img.naturalHeight||img.height;
+    if(!oldW||!oldH)throw new Error("ما قدرنا نقرأ الصورة، جرّب صورة ثانية");
+    var srcCanvas=enhanceScaledCopy(img,oldW,oldH);
+    var res=await enhanceCanvas(srcCanvas,function(p){
+      setEnhanceProgress(p,"جاري تحسين الجودة... ينظّف الحبيبات ويرفع الإضاءة ويقوّي التفاصيل");
+    },{preset:enhanceSettings.preset,scale:enhanceSettings.scale});
+    if(editor!==editorRef||enhanceSig(kind,layerId)!==sig){
+      throw new Error("تغيّر التصميم أثناء التحسين، جرّب مرة ثانية");
+    }
+    var usePng=!!keepPng;
+    var newSrc;
+    try{newSrc=encodeEnhanceCanvas(res.canvas,enhanceSettings.quality,usePng);}
+    catch(e){throw new Error("المتصفح منع معالجة ذي الصورة لحقوقها، ارفع صورتك من جوالك وجرّب");}
+    enhanceState.pending={kind:kind,layerId:layerId||null,editorRef:editorRef,sig:sig,
+      oldSrc:src,oldW:oldW,oldH:oldH,newSrc:newSrc,newW:res.outW,newH:res.outH,
+      srcCanvas:srcCanvas,baseCanvas:res.canvas,capped:res.capped,keepPng:usePng,
+      light:defaultLight()};
+    hideEnhanceProgress();
+    showEnhanceCompare();
+  }catch(err){
+    hideEnhanceProgress();
+    toast(err&&err.message?err.message:"صارت مشكلة في تحسين الجودة، جرّب مرة ثانية",4200);
+  }finally{
+    enhanceState.busy=false;syncEnhancePanel();
+  }
+}
+function setCmpSplit(pct){
+  pct=Math.max(0,Math.min(100,pct));
+  $("#cmp-before").style.clipPath="inset(0 "+(100-pct)+"% 0 0)";
+  $("#cmp-line").style.left=pct+"%";
+  $("#cmp-handle").style.left=pct+"%";
+  var range=$("#cmp-range");
+  if(+range.value!==Math.round(pct))range.value=Math.round(pct);
+}
+function updateEnhanceMeta(){
+  var p=enhanceState.pending;if(!p)return;
+  var times=p.newW/p.oldW;
+  $("#enhance-dims").textContent="القديمة "+p.oldW+"×"+p.oldH+"  ←  الجديدة "+p.newW+"×"+p.newH
+    +(times>1.05?(" (أكبر ×"+times.toFixed(1).replace(/\.0$/,"")+")"):"")
+    +" — اسحب الخط وقارن، وعدّل تحت، وبعدها اختر";
+  var q=DL_QUALITY[enhanceSettings.quality]||DL_QUALITY.high;
+  var est=p.newW*p.newH*(p.keepPng?DL_QUALITY.high.bpp:q.bpp);
+  $("#cmp-meta").textContent="الحجم الجديد "+p.newW+"×"+p.newH+" بكسل • الجودة "+q.label
+    +" • حجم الملف التقريبي ≈ "+fmtBytes(est)
+    +(p.keepPng?" • صورتك شفافة فتنحفظ PNG عشان ما تضيع الشفافية":"")
+    +(p.capped?" • وصلنا أكبر حجم آمن لجهازك عشان ما يعلّق":"");
+}
+var cmpPreviewTimer=null;
+function refreshCmpPreview(){
+  var p=enhanceState.pending;if(!p||!p.baseCanvas)return;
+  clearTimeout(cmpPreviewTimer);
+  cmpPreviewTimer=setTimeout(async function(){
+    if(enhanceState.pending!==p)return;
+    /* Preview on a phone-sized copy; full size applies when he chooses. */
+    var scale=Math.min(1,1000/Math.max(p.baseCanvas.width,p.baseCanvas.height));
+    var small=enhanceScaledCopy(p.baseCanvas,Math.round(p.baseCanvas.width*scale),Math.round(p.baseCanvas.height*scale));
+    var lit=await applyLightingCanvas(small,p.light);
+    if(enhanceState.pending!==p)return;
+    try{$("#cmp-after-img").src=lit.toDataURL("image/jpeg",0.9);}catch(e){}
+  },50);
+}
+function syncLightSliders(){
+  var p=enhanceState.pending,light=p?p.light:defaultLight();
+  $all("[data-light]").forEach(function(el){
+    el.value=light[el.dataset.light]||0;
+    var v=$("#"+el.id+"-val");if(v)v.textContent=el.value;
+  });
+}
+async function reprocessEnhance(){
+  var p=enhanceState.pending;
+  if(!p||enhanceState.busy)return;
+  enhanceState.busy=true;
+  $("#cmp-busy").textContent="جاري إعادة التحسين بأسلوب «"+ENH_PRESETS[enhanceSettings.preset].label+"» وحجم ×"+enhanceSettings.scale+"...";
+  try{
+    var res=await enhanceCanvas(p.srcCanvas,function(pct){
+      $("#cmp-busy").textContent="جاري إعادة التحسين... "+Math.round(pct)+"٪";
+    },{preset:enhanceSettings.preset,scale:enhanceSettings.scale});
+    if(enhanceState.pending!==p)return;
+    p.baseCanvas=res.canvas;p.newW=res.outW;p.newH=res.outH;p.capped=res.capped;
+    p.newSrc=encodeEnhanceCanvas(res.canvas,enhanceSettings.quality,p.keepPng);
+    updateEnhanceMeta();refreshCmpPreview();
+  }catch(e){
+    toast(e&&e.message?e.message:"صارت مشكلة، جرّب مرة ثانية",4200);
+  }finally{
+    enhanceState.busy=false;
+    var b=$("#cmp-busy");if(b)b.textContent="";
+    syncEnhancePanel();
+  }
+}
+function showEnhanceCompare(){
+  var p=enhanceState.pending;if(!p)return;
+  $("#cmp-before-img").src=p.oldSrc;
+  $("#cmp-after-img").src=p.newSrc;
+  syncEnhanceChips();syncLightSliders();updateEnhanceMeta();
+  $("#cmp-box").classList.remove("zoomed");
+  $("#cmp-zoom-btn").textContent="تكبير 🔍";
+  setCmpSplit(50);
+  $("#enhance-compare").hidden=false;
+  refreshCmpPreview();
+}
+function closeEnhanceCompare(){
+  $("#enhance-compare").hidden=true;
+  enhanceState.pending=null;
+}
+async function chooseEnhance(useNew){
+  var p=enhanceState.pending;
+  if(!p){closeEnhanceCompare();return;}
+  if(editor!==p.editorRef||enhanceSig(p.kind,p.layerId)!==p.sig){
+    closeEnhanceCompare();
+    toast("تغيّر التصميم، جرّب تحسين الجودة مرة ثانية",4200);
+    return;
+  }
+  var chosenSrc=p.oldSrc;
+  if(useNew){
+    if(enhanceState.busy)return;
+    enhanceState.busy=true;
+    $("#cmp-busy").textContent="جاري تطبيق الإضاءة والجودة على الحجم الكامل...";
+    try{
+      var litCanvas=await applyLightingCanvas(p.baseCanvas,p.light,function(pct){
+        $("#cmp-busy").textContent="جاري تطبيق الإضاءة... "+Math.round(pct)+"٪";
+      });
+      chosenSrc=encodeEnhanceCanvas(litCanvas,enhanceSettings.quality,p.keepPng);
+      p.newSrc=chosenSrc;
+    }catch(e){
+      enhanceState.busy=false;$("#cmp-busy").textContent="";
+      toast("صارت مشكلة في تطبيق التعديل، جرّب مرة ثانية",4200);return;
+    }
+    enhanceState.busy=false;
+  }
+  var chosenW=useNew?p.newW:p.oldW,chosenH=useNew?p.newH:p.oldH;
+  if(p.kind==="layer"){
+    var layer=editor.layers.filter(function(x){return x.id===p.layerId;})[0];
+    if(!layer){closeEnhanceCompare();return;}
+    if(useNew){
+      layer.src=chosenSrc;layer.aspect=chosenW/chosenH;layer.enhancedW=chosenW;
+      if(!layer.cutout){layer.origSrc=chosenSrc;layer.origAspect=layer.aspect;}
+      editor.selectedId=layer.id;
+      renderStage();syncLayerControls();commit();
+      toast("صارت صورتك بالجودة الجديدة ✨ وزر التراجع فوق يرجّع القديمة");
+    }else{
+      toast("خلّينا القديمة مثل ما هي");
+    }
+  }else{
+    /* Upload or design photo: the chosen one becomes the design photo.
+       A fresh upload also sets the design size to the photo's own size
+       so the whole photo shows (and downloads) without cropping. */
+    if(p.kind==="bg"&&!useNew){
+      toast("خلّينا القديمة مثل ما هي");
+    }else{
+      editor.bg={type:"photo",photo:chosenSrc,photoW:chosenW,photoH:chosenH,
+        g:(editor.bg.g||GRADIENTS[0]).slice(),color:editor.bg.color||"#7c3aed",
+        seed:"",fallback:"",enhancedW:useNew?chosenW:0};
+      if(p.kind==="upload"){
+        editor.ratio={w:chosenW,h:chosenH,label:"أصلي"};
+        markCrop();
+      }
+      markBg();renderStage();syncLayerControls();fitStage();commit();
+      toast(useNew?"صارت صورتك بالجودة الجديدة ✨ وزر التراجع فوق يرجّع القديمة"
+                 :"حطّينا صورتك القديمة مثل ما هي، وزر التراجع يرجّع تصميمك قبلها");
+    }
+  }
+  closeEnhanceCompare();
+  syncEnhancePanel();
+}
+$all("[data-enh-preset]").forEach(function(b){
+  b.addEventListener("click",function(){
+    if(enhanceSettings.preset===b.dataset.enhPreset)return;
+    enhanceSettings.preset=b.dataset.enhPreset;syncEnhanceChips();
+    if(enhanceState.pending&&!$("#enhance-compare").hidden)reprocessEnhance();
+  });
+});
+$all("[data-enh-scale]").forEach(function(b){
+  b.addEventListener("click",function(){
+    if(enhanceSettings.scale===+b.dataset.enhScale)return;
+    enhanceSettings.scale=+b.dataset.enhScale;syncEnhanceChips();
+    if(enhanceState.pending&&!$("#enhance-compare").hidden)reprocessEnhance();
+  });
+});
+$all("[data-enh-quality]").forEach(function(b){
+  b.addEventListener("click",function(){
+    enhanceSettings.quality=b.dataset.enhQuality;syncEnhanceChips();updateEnhanceMeta();
+  });
+});
+$all("[data-light]").forEach(function(el){
+  el.addEventListener("input",function(){
+    var p=enhanceState.pending;if(!p)return;
+    p.light[el.dataset.light]=+el.value;
+    var v=$("#"+el.id+"-val");if(v)v.textContent=el.value;
+    refreshCmpPreview();
+  });
+});
+$("#lt-reset").addEventListener("click",function(){
+  var p=enhanceState.pending;if(!p)return;
+  p.light=defaultLight();syncLightSliders();refreshCmpPreview();
+});
+$("#enhance-choose-new").addEventListener("click",function(){chooseEnhance(true);});
+$("#enhance-choose-old").addEventListener("click",function(){chooseEnhance(false);});
+$("#cmp-range").addEventListener("input",function(e){setCmpSplit(+e.target.value);});
+$("#cmp-zoom-btn").addEventListener("click",function(){
+  var box=$("#cmp-box"),zoomed=box.classList.toggle("zoomed");
+  this.textContent=zoomed?"تصغير 🔍":"تكبير 🔍";
+});
+(function(){
+  var box=$("#cmp-box"),dragging=false;
+  function fromEvent(e){
+    var r=box.getBoundingClientRect();
+    if(!r.width)return;
+    setCmpSplit((e.clientX-r.left)/r.width*100);
+  }
+  box.addEventListener("pointerdown",function(e){
+    dragging=true;
+    try{box.setPointerCapture(e.pointerId);}catch(err){}
+    fromEvent(e);e.preventDefault();
+  });
+  box.addEventListener("pointermove",function(e){if(dragging)fromEvent(e);});
+  ["pointerup","pointercancel"].forEach(function(ev){
+    box.addEventListener(ev,function(){dragging=false;});
+  });
+})();
+$("#enhance-bg-btn").addEventListener("click",function(){
+  if(editor.bg.type!=="photo"||!editor.bg.photo){
+    toast("تصميمك الحالي ما فيه صورة، حط صورة من الزر اللي فوق");return;
+  }
+  startEnhance("bg",editor.bg.photo,editor.bg.fallback||"",null,false);
+});
+$("#enhance-layer-btn").addEventListener("click",function(){
+  var layer=enhanceLayer()||enhanceTopLayer();
+  if(!layer){toast("ما فيه صورة في التصميم، حط صورة من الزر اللي فوق");return;}
+  editor.selectedId=layer.id;renderStage();
+  startEnhance("layer",layer.src,"",layer.id,!!layer.cutout);
+});
+$("#enhance-input").addEventListener("change",function(e){
+  var input=e.target,file=input.files&&input.files[0];
+  input.value=""; /* reset now so the same photo can be picked again */
+  if(!file)return;
+  setUploadBusy(input,true);toast("جاري تحميل الصورة...",8000);
+  /* Cap the input so even the ×4 result stays phone-friendly. */
+  readPhotoAsDataUrl(file,1400,.92,file.type==="image/png").then(function(res){
+    setUploadBusy(input,false);
+    startEnhance("upload",res.dataUrl,"",null,file.type==="image/png");
+  }).catch(function(){setUploadBusy(input,false);photoErrorToast();});
+});
+/* Exposed for automated checks of the enhance quality */
+window.__msmmyEnhance={enhanceCanvas:enhanceCanvas,applyLightingCanvas:applyLightingCanvas,encodeEnhanceCanvas:encodeEnhanceCanvas,settings:enhanceSettings,start:startEnhance,choose:chooseEnhance,version:2};
 
 
 /* ===== App logo designer (شعار التطبيق) ===== */
